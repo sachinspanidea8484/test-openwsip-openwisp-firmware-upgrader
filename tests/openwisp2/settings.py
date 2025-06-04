@@ -3,6 +3,8 @@ import sys
 
 TESTING = "test" in sys.argv
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379')
+
 
 DEBUG = True
 
@@ -154,7 +156,7 @@ else:
     CACHES = {
         "default": {
             "BACKEND": "django_redis.cache.RedisCache",
-            "LOCATION": "redis://localhost/0",
+            'LOCATION': f'{REDIS_URL}/6',
             "OPTIONS": {"CLIENT_CLASS": "django_redis.client.DefaultClient"},
         }
     }
@@ -163,7 +165,7 @@ SESSION_ENGINE = "django.contrib.sessions.backends.cache"
 SESSION_CACHE_ALIAS = "default"
 
 if not TESTING:
-    CELERY_BROKER_URL = "redis://localhost/2"
+    CELERY_BROKER_URL = f'{REDIS_URL}/1'
 else:
     CELERY_TASK_ALWAYS_EAGER = True
     CELERY_TASK_EAGER_PROPAGATES = True

@@ -55,6 +55,10 @@ Setup and activate a virtual-environment (we'll be using `virtualenv
     python -m virtualenv env
     source env/bin/activate
 
+    python3 -m venv venv
+    source venv/bin/activate
+
+
 Make sure that your base python packages are up to date before moving to
 the next step:
 

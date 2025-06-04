@@ -1,6 +1,16 @@
-version: "3"
-
+# NOTE: This Docker image is for development purposes only.
 services:
+  firmware:
+    image: openwisp/firmware-upgrader-development:latest
+    environment:
+      - REDIS_URL=redis://redis:6379
+    build:
+      context: .
+    ports:
+      - 8000:8000
+    depends_on:
+      - redis
+
   redis:
     image: redis:alpine
     ports:
@@ -8,7 +18,7 @@ services:
     entrypoint: redis-server --appendonly yes
 
   postgres:
-    image: postgis/postgis:15-3.4-alpine
+    image: postgis/postgis:17-3.5-alpine
     environment:
       POSTGRES_PASSWORD: openwisp2
       POSTGRES_USER: openwisp2
