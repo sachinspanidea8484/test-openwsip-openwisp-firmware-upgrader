@@ -1,4 +1,4 @@
-# NOTE: This Docker image is for development purposes only.
+# NOTE: This Docker image is for development purposes onlyv1.
 
 FROM python:3.9-slim-buster
 
