@@ -8,6 +8,7 @@ RUN apt update && \
     sqlite3 libsqlite3-dev openssl libssl-dev && \
     rm -rf /var/lib/apt/lists/* /root/.cache/pip/* /tmp/*
 
+    
 COPY requirements-test.txt /opt/openwisp/
 RUN pip install -r /opt/openwisp/requirements-test.txt && \
     pip install redis && \
