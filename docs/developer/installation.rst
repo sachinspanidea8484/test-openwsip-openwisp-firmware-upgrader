@@ -52,8 +52,8 @@ Setup and activate a virtual-environment (we'll be using `virtualenv
 
 .. code-block:: shell
 
-    python -m virtualenv env
-    source env/bin/activate
+    python -m venv venv
+    source venv/bin/activate
 
     python3 -m venv venv
     source venv/bin/activate

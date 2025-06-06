@@ -1,0 +1,43 @@
+# NOTE: This Docker image is for development purposes only
+
+FROM python:3.9-slim-buster
+
+# Install system dependencies
+RUN apt update && \
+    apt install --yes zlib1g-dev libjpeg-dev gdal-bin libproj-dev \
+    libgeos-dev libspatialite-dev libsqlite3-mod-spatialite \
+    sqlite3 libsqlite3-dev openssl libssl-dev && \
+    rm -rf /var/lib/apt/lists/* /root/.cache/pip/* /tmp/*
+
+# Set working directory
+WORKDIR /opt/openwisp
+
+# Copy only requirements first for better caching
+COPY requirements*.txt setup.py README.rst CHANGES.rst ./
+
+# Install Python dependencies
+RUN pip install -U pip wheel setuptools && \
+    pip install redis
+
+# Install test requirements if they exist
+RUN if [ -f requirements-test.txt ]; then pip install -r requirements-test.txt; fi && \
+    rm -rf /var/lib/apt/lists/* /root/.cache/pip/* /tmp/*
+
+# Install the package in editable mode
+COPY . .
+RUN pip install -e . && \
+    rm -rf /var/lib/apt/lists/* /root/.cache/pip/* /tmp/*
+
+# Set environment variables
+ENV NAME=openwisp-firmware-upgrader \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Make sure the entrypoint script is executable
+RUN chmod +x /opt/openwisp/tests/docker-entrypoint.sh
+
+WORKDIR /opt/openwisp/tests/
+
+EXPOSE 8000
+
+CMD ["./docker-entrypoint.sh"]
